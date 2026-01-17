@@ -1,0 +1,21 @@
+# Apache 配置
+
+# 禁止访问敏感目录
+<FilesMatch "^(config\.php|database\.php|worker\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 禁止目录列表
+Options -Indexes
+
+# 重写规则
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 禁止访问 data 和 logs 目录
+    RewriteRule ^data/ - [F,L]
+    RewriteRule ^logs/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+</IfModule>

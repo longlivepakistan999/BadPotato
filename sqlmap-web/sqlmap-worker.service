@@ -1,0 +1,18 @@
+[Unit]
+Description=SQLMap Automation Worker
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/sqlmap-web
+ExecStart=/usr/bin/php /var/www/sqlmap-web/worker.php
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/www/sqlmap-web/logs/worker.log
+StandardError=append:/var/www/sqlmap-web/logs/worker.log
+
+[Install]
+WantedBy=multi-user.target
